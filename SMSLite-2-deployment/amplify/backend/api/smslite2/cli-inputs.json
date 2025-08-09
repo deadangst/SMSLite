@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "serviceConfiguration": {
+    "apiName": "smslite2",
+    "serviceName": "AppSync",
+    "gqlSchemaPath": "C:\\Users\\jonla\\Documents\\GitHub\\SMSLite-2\\amplify\\backend\\api\\smslite2\\schema.graphql",
+    "defaultAuthType": {
+      "mode": "API_KEY",
+      "expirationTime": 7
+    }
+  }
+}

@@ -1,0 +1,476 @@
+// Style variables
+$item-height: 30px;
+$column-width: 400px;
+$full-hour-bg: repeating-linear-gradient(
+  45deg,
+  #f8f9fa,
+  #f8f9fa 2px,
+  #e9ecef 2px,
+  #e9ecef 4px
+);
+
+.scheduler-wrapper{
+span.rs__cell.rs__header.rs__time:nth-of-type(8n + 1) {
+  background-image: url('/assets/images/line-pattern.png');
+  .MuiTypography-root.MuiTypography-caption {
+    font-weight: bold;
+  }
+}
+
+  .rs__event__item {
+    .MuiPaper-root {
+      border-radius: 0;
+    }
+  }
+
+
+.css-12aktbw{
+    width: 460px;
+    max-width: 460px;
+  .css-1d1h06e {
+      border: none;
+      grid-template-columns: 60px 1fr !important;
+    }
+    .css-1gyej37 {
+      grid-template-columns: 60px 1fr !important;
+      max-width: 460px;
+    .rs__cell {
+      max-width: 400px;
+      height: $item-height !important;
+      min-height: $item-height !important;
+    }
+    .rs__cell.rs__header.rs__time {
+      display: flex;
+      min-width: 60px;
+      padding: 0;
+    }
+  } 
+}
+.css-1mrufi{
+  >div:first-child{
+    width: 460px;
+    max-width: 460px;
+    .css-1d1h06e {
+      border: none;
+      grid-template-columns: 60px 400px !important;
+    }
+    .css-1gyej37 {
+      grid-template-columns: 60px 1fr !important;
+      max-width: 460px;
+    .rs__cell {
+      max-width: 400px;
+      height: $item-height !important;
+      min-height: $item-height !important;
+    }
+    .rs__cell.rs__header.rs__time {
+      display: flex;
+      min-width: 60px;
+      padding: 0;
+    }
+  } 
+  }
+  >div:not(:first-child) {
+    width: 400px;
+    max-width: 400px;
+    .css-1d1h06e {
+      border: none;
+      grid-template-columns: 400px !important;
+    }
+    .css-1gyej37 {
+      grid-template-columns: 1fr !important;
+      max-width: 400px;
+      .rs__cell {
+        max-width: 400px;
+        height: $item-height !important;
+        min-height: $item-height !important;
+      }
+      .rs__cell.rs__header.rs__time {
+        display: none;
+      }
+    }
+  }
+}
+
+.MuiTypography-root.MuiTypography-caption {
+  padding: 0 !important;
+}
+}
+
+
+// .css-1mrufi>div {
+//   width: 460px;
+//   max-width: 460px;
+// }
+
+// .css-1d1h06e {
+//   grid-template-columns: 60px 1fr !important;
+// }
+// .css-1gyej37 {
+//   grid-template-columns: 60px 1fr !important;
+// }
+
+// .css-1gyej37 {
+//   grid-template-columns: 1fr !important;
+  
+
+// .rs__cell {
+//   max-width: 460px;
+//   height: $item-height !important;
+//   min-height: $item-height !important;
+// }
+//   .rs__cell.rs__header.rs__time {
+//     display: none;
+//   }
+// }
+
+.scheduler-wrapper {
+  .scheduler-box {
+    
+    // Global loading indicator
+    .loading {
+      width: 100%;
+      height: 100%;
+      position: absolute;
+      left: 0;
+      top: 0px;
+      display: flex;
+      align-items: start;
+      justify-content: center;
+      padding-top: 150px;
+      z-index: 9;
+      background-color: rgba(255, 255, 255, 0.7);
+    }
+  }
+}
+
+// Utility classes
+.p-1 { padding: 3px; }
+.pl-2 { padding-left: 8px; }
+.m-0 { margin: 0; }
+.p-0 { padding: 0; }
+.d-flex { display: flex; }
+.align-items-center { align-items: center; }
+.bold { font-weight: bold; }
+
+// Form field styles
+.autocomplete-datefield,
+.autocomplete-servicefield {
+  margin-bottom: 17px;
+
+  &.success {
+    .MuiInputLabel-root {
+      color: #249924;
+    }
+
+    .MuiOutlinedInput-notchedOutline {
+      border-color: #249924 !important;
+    }
+
+    input {
+      color: #0e610e;
+    }
+
+    .MuiInputLabel-outlined {
+      color: #0e610e;
+    }
+  }
+}
+
+// $item-height: 30px;
+// $column-width: 400px;
+
+// .scheduler-wrapper {
+//   .scheduler-box {
+//     position: relative;
+
+//     .css-73xuqe {
+//       max-width: none !important;
+
+//       .css-1gyej37 .rs__cell:not(.rs__time) {
+//         width: 100% !important;
+//       }
+
+//       .MuiTab-root {
+//         width: $column-width;
+//         height: 57px;
+//         padding: 0;
+//         text-transform: capitalize;
+//       }
+//     }
+
+//     .loading {
+//       width: 100%;
+//       height: calc(100% - 40px);
+//       position: absolute;
+//       left: 0;
+//       top: 40px;
+//       display: flex;
+//       align-items: start;
+//       justify-content: center;
+//       padding-top: 150px;
+//       z-index: 9;
+//     }
+
+//     &.loading .css-13ebml7 {
+//       opacity: 0.5;
+//     }
+
+//     .scheduler-timeline {
+//       position: absolute;
+//       bottom: 0px;
+//       font-size: 11px;
+//       width: 60px;
+//       background: white;
+//       border: 1px solid #e4e4e4;
+//       border-top: none;
+//       z-index: 99;
+
+//       .item {
+//         height: $item-height;
+//         line-height: $item-height;
+//         border-top: 1px solid #e4e4e4;
+//         letter-spacing: -0.2px;
+//         white-space: nowrap;
+//         text-align: right;
+//         padding: 0 5px;
+
+//         &.hour {
+//           color: black;
+//           font-size: 12px;
+//           text-align: center;
+//           font-weight: 700;
+//           padding: 0;
+//           background-image: url('/assets/images/line-pattern.png');
+//         }
+//       }
+//     }
+//   }
+
+//   .schedule-item {
+//     text-align: left;
+
+//     // p {
+//     //   font-size: 1rem;
+//     // }
+//   }
+
+//   .css-19s31ak {
+//     display: none;
+//   }
+
+//   .css-1c41lei-MuiListItem-root {
+//     background: white;
+//   }
+
+//   &.viewmode-day .css-12aktbw>div,
+//   &.viewmode-day .css-1mrufi>div {
+//     max-width: $column-width + 60px;
+
+//     &:first-child {
+//       .css-1gyej37 {
+//         .rs__time {
+//           position: sticky;
+//         }
+//       }
+
+//       .css-1c41lei-MuiListItem-root {
+//         padding-left: 60px;
+//       }
+
+//       .rs__header>div {
+//         padding-left: 67px;
+//       }
+//     }
+
+//     &:not(:first-child) {
+//       max-width: $column-width;
+
+//       .css-1gyej37 {
+//         grid-template-columns: 0px repeat(1, 1fr);
+
+//         .rs__time {
+//           visibility: hidden;
+//         }
+//       }
+//     }
+//   }
+
+//   &.viewmode-day .css-12aktbw,
+//   &.viewmode-day .css-1mrufi>div {
+//     .css-1d1h06e {
+//       display: flex;
+
+//       .rs__cell {
+//         width: 100% !important;
+//         height: 20px !important;
+//         padding: 0 7px;
+
+//         &:first-child {
+//           display: none;
+//         }
+
+//         &>div> :first-child {
+//           display: none;
+//         }
+//       }
+//     }
+//   }
+
+//   // Day View Grid
+//   .css-1gyej37 {
+//     grid-template-columns: 60px repeat(1, 1fr);
+//     overflow-x: hidden;
+
+//     .rs__cell {
+//       height: $item-height !important;
+
+//       &.rs__header> :first-of-type {
+//         padding: 0;
+//         font-size: 11px;
+//         letter-spacing: -0.2px;
+//         white-space: nowrap;
+//       }
+
+//       &.rs__header.rs__time> :first-of-type {
+//         writing-mode: horizontal-tb !important;
+//       }
+
+//       &:not(.rs__time) {
+//         width: $column-width;
+//       }
+
+//       .rs__event__item {
+//         .MuiPaper-root {
+//           color: black !important;
+//           border-radius: 0;
+//           padding-left: 0px;
+//           box-shadow: none;
+
+//           .schedule-item {
+//             padding-left: 5px;
+//             height: 100%;
+//             background: #e4e4e4;
+//             border-radius: 0;
+//           }
+//         }
+//       }
+//     }
+//   }
+
+//   .css-1nlly2f {
+//     overflow-x: hidden;
+//   }
+
+//   // Week View Grid
+//   .css-z3jy29 {
+//     overflow-x: hidden;
+
+//     .rs__cell {
+//       height: $item-height !important;
+
+//       &.rs__header> :first-of-type {
+//         padding: 0;
+//         font-size: 11px;
+//         letter-spacing: -0.3px;
+//         white-space: nowrap;
+//       }
+
+//       .rs__event__item {
+//         .MuiPaper-root {
+//           color: black !important;
+//           border-radius: 0;
+//           box-shadow: none;
+
+//           .MuiButtonBase-root {
+//             background: #e4e4e4;
+
+//             .schedule-item {
+//               padding: 3% 4px;
+
+//               p {
+//                 line-height: 1.2;
+//               }
+//             }
+//           }
+//         }
+//       }
+//     }
+//   }
+
+//   // Current time indicator
+//   .css-19s31ak {
+//     z-index: 20;
+//   }
+// }
+
+// .p-1 {
+//   padding: 3px;
+// }
+
+// .pl-2 {
+//   padding-left: 8px;
+// }
+
+// .m-0 {
+//   margin: 0;
+// }
+
+// .p-0 {
+//   padding: 0;
+// }
+
+// .d-flex {
+//   display: flex;
+// }
+
+// .align-items-center {
+//   align-items: center;
+// }
+
+// .bold {
+//   font-weight: bold;
+// }
+
+
+
+// .css-1mrufi {
+//   transform: rotateX(180deg);
+//   overflow-x: auto;
+
+//   >div{
+//     transform: rotateX(180deg);
+//   }
+// }
+
+// @media (max-width: 599px) {
+//   .scheduler-wrapper {
+
+//     &.viewmode-day .css-12aktbw>div,
+//     &.viewmode-day .css-1mrufi>div {
+//       width: 100%;
+//     }
+//   }
+// }
+
+// .autocomplete-datefield,
+// .autocomplete-servicefield {
+//   margin-bottom: 17px;
+
+//   &.success {
+//     .MuiInputLabel-root {
+//       color: #249924;
+//     }
+
+//     .MuiOutlinedInput-notchedOutline {
+//       border-color: #249924 !important;
+//     }
+
+//     input {
+//       color: #0e610e;
+//     }
+
+//     .MuiInputLabel-outlined {
+//       color: #0e610e;
+//     }
+//   }
+// }

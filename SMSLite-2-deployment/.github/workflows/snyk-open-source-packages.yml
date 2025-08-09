@@ -1,0 +1,26 @@
+name: Snyk - Open Source Packages
+
+on:
+    push:
+        branches:
+            - main
+            - development
+            - deployment
+
+    pull_request:
+        branches:
+            - main
+            - development
+            - deployment
+
+jobs:
+  open-source-packages:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+      - name: Install Snyk CLI
+        run: npm install -g snyk
+      - name: Login to Snyk CLI
+        run: snyk auth ${{ secrets.SNYK_TOKEN }}
+      - name: Run Snyk Static Code Analysis test
+        run: snyk monitor --all-projects --org=b288c930-1a48-4135-8a14-8c6cc44deea4

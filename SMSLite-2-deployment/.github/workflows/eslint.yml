@@ -1,0 +1,24 @@
+name: ESlint - Code Review
+
+on:
+    push:
+        branches:
+            - main
+            - development
+            - deployment
+
+    pull_request:
+        branches:
+            - main
+            - development
+            - deployment
+
+jobs:
+  eslint-code-review:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+      - name: Install dependencies
+        run: yarn install
+      - name: Run ESlint script on the root folder
+        run: yarn eslint

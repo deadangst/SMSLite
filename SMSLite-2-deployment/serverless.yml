@@ -1,0 +1,108 @@
+service: front-app
+
+plugins:
+  - serverless-s3-sync
+  - serverless-plugin-scripts
+
+provider:
+  name: aws
+  stage: staging
+  region: us-east-2
+
+custom:
+  caching:
+    staging: 30
+    production: 300
+
+  s3Sync:
+    - bucketName: jdtech-${sls:stage}-app
+      localDir: build
+      params:
+        - "*":
+          CacheControl: public, max-age=${self:custom.caching.${sls:stage}}
+  domains:
+    staging:
+      domain: app.jondavidtech-dev.com
+      certificateArn: arn:aws:acm:us-east-1:976073886344:certificate/3f9c688d-2da9-4731-8a94-b7e3aea64ce7
+    production:
+      domain: app.jondavidtech-qsolutions.com
+      certificateArn: arn:aws:acm:us-east-1:976073886344:certificate/fe8d2cd9-046a-4c88-aee6-01dff9c415c2
+
+  scripts:
+    hooks:
+      'aws:deploy:finalize:cleanup': 'cat .env'
+
+functions:
+
+resources:
+  Resources:
+    WebAppBucket:
+      Type: AWS::S3::Bucket
+      Properties:
+        BucketName: jdtech-${sls:stage}-app
+        PublicAccessBlockConfiguration:
+          BlockPublicAcls: false
+        WebsiteConfiguration:
+          IndexDocument: index.html
+
+    WebAppBucketPolicy:
+      Type: AWS::S3::BucketPolicy
+      Properties:
+        Bucket: !Ref WebAppBucket
+        PolicyDocument:
+          Statement:
+          - Action: s3:GetObject
+            Effect: Allow
+            Principal:
+              CanonicalUser: !GetAtt CloudFrontOriginAccessIdentity.S3CanonicalUserId
+            Resource: !Join ['', ['arn:aws:s3:::', !Ref 'WebAppBucket', /*]]
+
+    CloudFrontOriginAccessIdentity:
+      Type: AWS::CloudFront::CloudFrontOriginAccessIdentity
+      Properties:
+        CloudFrontOriginAccessIdentityConfig:
+          Comment: !Sub 'jdtech-${sls:stage}-app deployment'
+
+    WebAppDistribution:
+      Type: AWS::CloudFront::Distribution
+      DependsOn:
+      - WebAppBucket
+      - WebAppBucketPolicy
+      - CloudFrontOriginAccessIdentity
+      Properties:
+        DistributionConfig:
+          Origins:
+          - DomainName: !Sub 'jdtech-${sls:stage}-app.s3.amazonaws.com'
+            Id: WebAppS3Origin
+            S3OriginConfig:
+              OriginAccessIdentity: !Join ['', ['origin-access-identity/cloudfront/', !Ref CloudFrontOriginAccessIdentity]]
+          Enabled: true
+          DefaultRootObject: index.html
+          Aliases:
+          - ${self:custom.domains.${sls:stage}.domain}
+          ViewerCertificate:
+            AcmCertificateArn: ${self:custom.domains.${sls:stage}.certificateArn}
+            SslSupportMethod: sni-only
+          HttpVersion: http2
+          PriceClass: PriceClass_100
+          DefaultCacheBehavior:
+            AllowedMethods:
+            - GET
+            - HEAD
+            MinTTL: "0"  # temporarily set to 0 for testing
+            MaxTTL: "0"
+            DefaultTTL: "0"
+            Compress: true
+            TargetOriginId: WebAppS3Origin
+            ViewerProtocolPolicy: redirect-to-https
+            ForwardedValues:
+              QueryString: false
+              Cookies:
+                Forward: none
+          CustomErrorResponses:
+            - ErrorCode: 404
+              ResponseCode: 200
+              ResponsePagePath: /index.html
+            - ErrorCode: 403
+              ResponseCode: 200
+              ResponsePagePath: /index.html

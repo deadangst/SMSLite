@@ -1,0 +1,81 @@
+{
+  "name": "sms-lite",
+  "version": "0.1.0",
+  "private": true,
+  "dependencies": {
+    "@aldabil/react-scheduler": "2.9.5",
+    "@emotion/react": "^11.11.4",
+    "@emotion/styled": "^11.11.4",
+    "@mui/icons-material": "^5.14.17",
+    "@mui/material": "^5.14.17",
+    "@mui/system": "^5.17.1",
+    "@mui/x-date-pickers": "^6.20.2",
+    "amazon-cognito-identity-js": "^5.2.9",
+    "aws-amplify": "^4.3.31",
+    "axios": "^0.24.0",
+    "balena-sdk": "^16.25.1",
+    "chart.js": "4.4.9",
+    "chartjs-plugin-datalabels": "^2.0.0",
+    "date-fns": "^3.2.0",
+    "dayjs": "^1.11.13",
+    "devextreme": "^23.1.3",
+    "devextreme-react": "^23.1.3",
+    "generate-password": "^1.7.1",
+    "jsbarcode": "^3.11.6",
+    "react": "^18.2.0",
+    "react-app-polyfill": "^3.0.0",
+    "react-barcode": "^1.4.1",
+    "react-chartjs-2": "5.3.0",
+    "react-color": "^2.19.3",
+    "react-dom": "^18.2.0",
+    "react-hot-toast": "^2.4.1",
+    "react-router-dom": "^6.11.2",
+    "react-scripts": "^5.0.1",
+    "react-to-print": "^3.1.0",
+    "sass": "^1.34.1",
+    "string-to-color": "^2.2.2",
+    "web-vitals": "^1.1.2"
+  },
+  "scripts": {
+    "start": "NODE_ENV=staging env-cmd -f .env.staging react-scripts start",
+    "build": "react-scripts build",
+    "build:staging": "NODE_ENV=staging GENERATE_SOURCEMAP=true env-cmd -f .env.staging react-scripts build",
+    "build:production": "NODE_ENV=production GENERATE_SOURCEMAP=false env-cmd -f .env.production react-scripts build",
+    "test": "react-scripts test",
+    "eject": "react-scripts eject",
+    "build-themes": "devextreme build",
+    "postinstall": "yarn run build-themes",
+    "eslint": "eslint .",
+    "analyze": "npm run build && npx webpack-bundle-analyzer build/static/js/*.js"
+  },
+  "eslintConfig": {
+    "extends": [
+      "react-app",
+      "react-app/jest"
+    ]
+  },
+  "browserslist": {
+    "production": [
+      ">0.2%",
+      "not dead",
+      "not op_mini all"
+    ],
+    "development": [
+      "last 1 chrome version",
+      "last 1 firefox version",
+      "last 1 safari version"
+    ]
+  },
+  "devDependencies": {
+    "@babel/plugin-proposal-private-property-in-object": "^7.21.11",
+    "devextreme-cli": "^1.2.21",
+    "devextreme-themebuilder": "^23.1.3",
+    "env-cmd": "^10.1.0",
+    "eslint": "^7.11.0",
+    "eslint-plugin-react": "^7.33.2",
+    "serverless-plugin-scripts": "^1.0.2",
+    "serverless-s3-sync": "^3.3.0",
+    "source-map-explorer": "^2.5.3",
+    "webpack-bundle-analyzer": "^4.10.2"
+  }
+}

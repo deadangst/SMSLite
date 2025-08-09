@@ -1,0 +1,113 @@
+// filepath: c:\Workspace\JDTech\SMSLite2\src\components\side-navigation-menu\side-navigation-menu.scss
+@import "../../dx-styles.scss";
+@import "../../themes/generated/variables.additional.scss";
+
+.side-navigation-menu {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+  height: 100%;
+  width: 250px !important;
+
+  .menu-container {
+    min-height: 100%;
+    display: flex;
+    flex: 1;
+
+    .dx-treeview {
+      // Long text positioning
+      white-space: nowrap;
+      
+      // Item styling
+      .dx-treeview-item {
+        padding-left: 0;
+        padding-right: 0;
+        height: 48px;
+        position: relative;
+        
+        .dx-treeview-expander-icon-stub {
+          display: none;
+        }
+        
+        .dx-icon {
+          width: $side-panel-min-width !important;
+          margin: 0 !important;
+          text-align: center;
+        }
+      }
+      
+      // Content alignment
+      .dx-treeview-item-content {
+        display: flex;
+        align-items: center;
+        padding-right: 30px;
+        padding-left: 0px;
+        
+        span {
+          flex-grow: 1;
+          text-align: left;
+        }
+      }
+      
+      // Arrow styling
+      .dx-treeview-toggle-item-visibility {
+        right: 10px;
+        left: auto;
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 21px;
+        height: 21px;
+        line-height: 21px;
+        font-size: 18px !important;
+        color: #fff !important;
+        background: none !important;
+        display: block !important;
+      }
+      
+      // Node padding
+      .dx-treeview-node {
+        padding: 0 !important;
+        
+        &[aria-level='1'] {
+          font-weight: bold;
+          border-bottom: 1px solid $base-border-color;
+        }
+        
+        &[aria-level='2'] .dx-treeview-item-content {
+          font-weight: normal;
+          padding-left: 60px;
+        }
+      }
+      
+      // Selection styling
+      .dx-treeview-node-container {
+        .dx-treeview-node {
+          &.dx-state-selected:not(.dx-state-focused) > .dx-treeview-item {
+            background: transparent;
+          }
+          
+          &.dx-state-selected > .dx-treeview-item * {
+            color: $base-accent;
+          }
+          
+          &:not(.dx-state-focused) > .dx-treeview-item.dx-state-hover {
+            background-color: lighten($base-bg, 4.00);
+          }
+        }
+      }
+    }
+    
+    // Generic theme overrides
+    .dx-theme-generic .dx-treeview {
+      .dx-treeview-node-container .dx-treeview-node.dx-state-selected.dx-state-focused > .dx-treeview-item * {
+        color: inherit;
+      }
+    }
+  }
+}
+
+.dx-drawer-overlap.pre-init-blink-fix {
+  @import "../../utils/patches.scss";
+  @include menu-pre-init-patch;
+}

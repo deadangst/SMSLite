@@ -1,0 +1,20 @@
+{
+  "staging": {
+    "awscloudformation": {
+      "AuthRoleName": "amplify-amplifya4d17ae7bf2e4-staging-200612-authRole",
+      "UnauthRoleArn": "arn:aws:iam::976073886344:role/amplify-amplifya4d17ae7bf2e4-staging-200612-unauthRole",
+      "AuthRoleArn": "arn:aws:iam::976073886344:role/amplify-amplifya4d17ae7bf2e4-staging-200612-authRole",
+      "Region": "us-east-2",
+      "DeploymentBucketName": "amplify-amplifya4d17ae7bf2e4-staging-200612-deployment",
+      "UnauthRoleName": "amplify-amplifya4d17ae7bf2e4-staging-200612-unauthRole",
+      "StackName": "amplify-amplifya4d17ae7bf2e4-staging-200612",
+      "StackId": "arn:aws:cloudformation:us-east-2:976073886344:stack/amplify-amplifya4d17ae7bf2e4-staging-200612/ca6e7c80-5abd-11ec-b387-0a9580fbfec4",
+      "AmplifyAppId": "d21iho7i8d96hv"
+    },
+    "categories": {
+      "auth": {
+        "SMSLite2": {}
+      }
+    }
+  }
+}

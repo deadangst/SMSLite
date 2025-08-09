@@ -1,0 +1,95 @@
+@import "../../themes/generated/variables.base.scss";
+
+.configure-salon-form {
+  max-width: 800px; // Adjust this value as needed
+  margin: auto;
+  
+  // Add a general padding inside the card for better spacing
+  .dx-card {
+    padding: 20px;
+    background-color: #fff; // Assuming a white card background
+  }
+
+  .header {
+    margin-bottom: 20px; // Gives some space between the header and the form
+
+    .title {
+      font-size: 24px;
+      font-weight: 500;
+    }
+
+    .description {
+      color: rgba($base-text-color, alpha($base-text-color) * 0.7);
+      margin-top: 5px;
+    }
+  }
+
+  // Style the group captions
+  .dx-group-caption {
+    font-size: 18px;
+    padding: 10px 0;
+    color: $base-accent;
+  }
+
+  // Style the form items for consistency
+  .dx-form-item {
+    .dx-checkbox {
+      margin-right: 15px; // Space out checkboxes
+    }
+
+    .dx-textbox, .dx-select-box {
+      width: 100%; // Make input and select elements full width
+    }
+  }
+
+  // Business days group styling
+  .day-group {
+    display: flex;
+    justify-content: space-between;
+
+    .dx-checkbox {
+      flex-grow: 1;
+      margin-right: 0; // Remove margin since space-between is used
+    }
+  }
+
+  // Align opening and closing time dropdowns side by side
+  .time-group {
+    display: flex;
+    justify-content: space-between;
+
+    .dx-select-box {
+      width: calc(50% - 10px); // Subtract margin from 50% width
+    }
+  }
+
+  // Button styling
+  .dx-button {
+    margin-top: 20px; // Space between the form and the button
+    background-color: $base-accent;
+    color: #fff;
+
+    &:hover {
+      background-color: darken($base-accent, 5%);
+    }
+  }
+
+  .policy-info {
+    margin: 10px 0;
+    color: rgba($base-text-color, alpha($base-text-color) * 0.7);
+    font-size: 14px;
+    font-style: normal;
+
+    a {
+      color: rgba($base-text-color, alpha($base-text-color) * 0.7);
+    }
+  }
+
+  .login-link {
+    color: $base-accent;
+    font-size: 16px;
+    text-align: center;
+    margin-top: 20px; // Added margin for better spacing from the form
+  }
+}
+

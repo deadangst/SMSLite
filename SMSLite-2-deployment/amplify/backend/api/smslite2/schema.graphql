@@ -1,0 +1,57 @@
+# This "input" configures a global authorization rule to enable public access to
+# all models in this schema. Learn more about authorization rules here: https://docs.amplify.aws/cli/graphql/authorization-rules
+input AMPLIFY { globalAuthRule: AuthRule = { allow: public } } # FOR TESTING ONLY!
+
+type Transaction @model {
+  id: ID!
+  start: AWSDateTime!
+  end: AWSDateTime
+  user: User! @hasOne
+  entries: [Entry] @hasMany
+}
+
+type Entry @model {
+  id: ID!
+  product: Product!
+  amount: Float!
+}
+
+type User @model {
+  id: ID!
+  name: String!
+  phone: AWSPhone!
+  email: AWSEmail!
+  login_name: String!
+  roles: [Role!] @hasMany
+  active: Boolean!
+}
+
+type Role @model {
+  id: ID!
+  name: String!
+}
+
+type Organization @model {
+  id: ID!
+  name: String!
+  phone: AWSPhone!
+  email: AWSEmail!
+  locations: [Location!]! @hasMany
+}
+
+type Location @model {
+  id: ID!
+  name: String!
+  address: String
+  phone: AWSPhone
+  email: AWSEmail
+  users: [User!] @hasMany
+  transactions: [Transaction!] @hasMany
+}
+
+type Product @model {
+  id: ID!
+  manufacturer: String!
+  type: String!
+  concentration: Int
+}
